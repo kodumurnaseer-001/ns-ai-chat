@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NS AI Chat</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        #chat-container {
+            border: 1px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            height: 500px;
+            overflow-y: scroll;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        #input-container {
+            display: flex;
+            justify-content: center;
+        }
+        #input {
+            width: 70%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px 0 0 20px;
+            font-size: 16px;
+            background: #fff;
+        }
+        #send {
+            padding: 12px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        #send:hover {
+            background: #45a049;
+        }
+        .message {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .user {
+            align-self: flex-end;
+            background: #dcf8c6;
+            color: #333;
+            margin-left: auto;
+        }
+        .ai {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #333;
+            margin-right: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        #chat-container {
+            display: flex;
+            flex-direction: column;
+        }
+        p {
+            text-align: center;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>NS AI Platform</h1>
+    <p>This version has a wonderful look with vibrant color combinations for good vibes and "luck" in your chats! Still a simple simulation, no real AI bugs here.</p>
+    <div id="chat-container"></div>
+    <div id="input-container">
+        <input type="text" id="input" placeholder="Ask me anything...">
+        <button id="send">Send</button>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chat-container');
+        const input = document.getElementById('input');
+        const send = document.getElementById('send');
+
+        // Simple response logic - not a real AI, just predefined responses
+        const responses = {
+            'hello': 'Hello! I\'m NS AI. How can I help?',
+            'who are you': 'I\'m NS AI, a simple simulated AI platform.',
+            'tell a joke': 'Why did the AI go to school? To improve its "learning" algorithms!',
+            'default': 'Interesting question! In a real AI, I\'d think deeply, but here I\'m just a script. Ask something else?'
+        };
+
+        function addMessage(text, className) {
+            const div = document.createElement('div');
+            div.className = `message ${className}`;
+            div.textContent = text;
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        send.addEventListener('click', () => {
+            const userText = input.value.trim().toLowerCase();
+            if (userText) {
+                addMessage(userText, 'user');
+                input.value = '';
+
+                // Simulate thinking delay
+                setTimeout(() => {
+                    const response = responses[userText] || responses['default'];
+                    addMessage(response, 'ai');
+                }, 500);
+            }
+        });
+
+        // Handle enter key
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                send.click();
+            }
+        });
+    </script>
+</body>
+</html>
